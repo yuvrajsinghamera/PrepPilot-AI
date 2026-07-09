@@ -1,0 +1,52 @@
+# Virtual Environment
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment Variables
+.env
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# SQLite
+*.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+
+# Python cache
+.pytest_cache/
+
+# Flask
+instance/
+
+# Secrets (only if these files contain API keys/passwords)
+config.py
+gemini_config.py
+# Secret files
+gemini_config.py
+config.py
+
+# Database
+*.db
+
+# Python cache
+__pycache__/
+*.pyc
+test_gemini.py

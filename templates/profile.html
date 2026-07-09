@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    {% include "components/sidebar.html" %}
+
+    <main class="dashboard-content">
+
+        {% include "components/navbar.html" %}
+
+        <section class="dashboard-body">
+
+            <div class="setup-card">
+
+                <h1>👤 My Profile</h1>
+
+                <br>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <h3>Name</h3>
+                        <h2>{{ user.name }}</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Email</h3>
+                        <h2>{{ user.email }}</h2>
+                    </div>
+
+                </div>
+
+                <br>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <h3>Total Interviews</h3>
+                        <h2>{{ total }}</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Average Score</h3>
+                        <h2>{{ average }}/10</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Highest Score</h3>
+                        <h2>{{ highest }}/10</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>AI Readiness</h3>
+
+                        {% if average >= 8 %}
+                            <h2>Expert</h2>
+                        {% elif average >= 6 %}
+                            <h2>Intermediate</h2>
+                        {% else %}
+                            <h2>Beginner</h2>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <br>
+
+                <div class="stat-card">
+
+                    <h3>Member Since</h3>
+
+                    <h2>
+                        {{ user.created_at.strftime("%d %B %Y") }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

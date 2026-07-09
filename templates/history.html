@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Interview History{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    {% include "components/sidebar.html" %}
+
+    <main class="dashboard-content">
+
+        {% include "components/navbar.html" %}
+
+        <section class="dashboard-body">
+
+            <div class="recent-card">
+
+                <h2>Interview History</h2>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Score</th>
+                            <th>Date</th>
+                            <th>Report</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% if interviews %}
+
+                            {% for interview in interviews %}
+
+                            <tr>
+
+                                <td>{{ interview.role }}</td>
+
+                                <td>{{ interview.score }}/10</td>
+
+                                <td>{{ interview.created_at.strftime("%d-%m-%Y") }}</td>
+
+                                <td>
+
+                                    <a
+                                        class="btn"
+                                        href="{{ url_for('interview.interview_result', session_id=interview.id) }}">
+
+                                        View Report
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <tr>
+                                <td colspan="4">
+                                    No interviews found.
+                                </td>
+                            </tr>
+
+                        {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,47 @@
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo">
+    <img src="{{ url_for('static', filename='images/ChatGPT_Image_Jul_9__2026__11_47_05_AM-removebg-preview.png') }}">
+</div>
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="{{ url_for('dashboard.dashboard_home') }}"
+               class="{% if request.endpoint == 'dashboard.dashboard_home' %}active{% endif %}">
+                🏠 Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('interview.interview_setup') }}"
+               class="{% if request.endpoint == 'interview.interview_setup' %}active{% endif %}">
+                🎤 Start Interview
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('history.interview_history') }}"
+   class="{% if request.endpoint == 'history.interview_history' %}active{% endif %}">
+    📜 History
+</a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('profile.profile_home') }}"
+   class="{% if request.endpoint == 'profile.profile_home' %}active{% endif %}">
+    👤 Profile
+</a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('auth.logout') }}">
+                🚪 Logout
+            </a>
+        </li>
+
+    </ul>
+
+</aside>

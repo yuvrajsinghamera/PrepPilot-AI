@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    {% include "components/sidebar.html" %}
+
+    <main class="dashboard-content">
+
+        {% include "components/navbar.html" %}
+
+        <section class="dashboard-body">
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>Total Interviews</h3>
+                    <h2>{{ total }}</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Average Score</h3>
+                    <h2>{{ average }}%</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Highest Score</h3>
+                    <h2>{{ highest }}%</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>AI Readiness</h3>
+
+                    {% if average >= 80 %}
+                        <h2>Expert</h2>
+                    {% elif average >= 60 %}
+                        <h2>Intermediate</h2>
+                    {% else %}
+                        <h2>Beginner</h2>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <!-- Recent Interviews -->
+            <div class="recent-card">
+
+                <h2>Recent Interviews</h2>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% if interviews %}
+
+                            {% for interview in interviews %}
+
+                            <tr>
+                                <td>{{ interview.role }}</td>
+                                <td>{{ interview.score }}/10</td>
+                            </tr>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <tr>
+                                <td>No interviews yet</td>
+                                <td>--</td>
+                            </tr>
+
+                        {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

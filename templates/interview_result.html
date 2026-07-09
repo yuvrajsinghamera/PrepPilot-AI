@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Interview Result{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    {% include "components/sidebar.html" %}
+
+    <main class="dashboard-content">
+
+        {% include "components/navbar.html" %}
+
+        <section class="dashboard-body">
+
+            <!-- Overall Result -->
+            <div class="setup-card">
+
+                <h1>🎉 Interview Completed</h1>
+
+                <br>
+
+                <h2>Overall Score</h2>
+
+                <h1>{{ interview.score or 0 }}/10</h1>
+
+                <br>
+
+                <h3>Strengths</h3>
+                <p>{{ interview.strengths or "Evaluation pending..." }}</p>
+
+                <br>
+
+                <h3>Weaknesses</h3>
+                <p>{{ interview.weaknesses or "Evaluation pending..." }}</p>
+
+                <br>
+
+                <h3>Suggestions</h3>
+                <p>{{ interview.suggestions or "Evaluation pending..." }}</p>
+
+            </div>
+
+            <br>
+
+            <!-- Question Wise Report -->
+            <div class="setup-card">
+
+                <h2>Question-wise Report</h2>
+
+                <br>
+
+                {% for question in questions %}
+
+                <div class="question-card">
+
+                    <h3>Question {{ question.question_number }}</h3>
+
+                    <p>
+                        <strong>Question:</strong><br>
+                        {{ question.question }}
+                    </p>
+
+                    <br>
+
+                    <p>
+                        <strong>Your Answer:</strong><br>
+                        {{ question.answer or "No answer submitted." }}
+                    </p>
+
+                    <br>
+
+                    <p>
+                        <strong>AI Evaluation:</strong><br>
+                        {{ question.evaluation or "Not evaluated." }}
+                    </p>
+
+                </div>
+
+                <br>
+
+                {% endfor %}
+
+            </div>
+
+            <br>
+
+            <a
+                href="{{ url_for('dashboard.dashboard_home') }}"
+                class="btn">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

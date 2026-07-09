@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}
+PrepPilot AI
+{% endblock %}
+
+{% block content %}
+
+<div class="container" style="padding-top:120px; text-align:center;">
+
+    <h1 style="font-size:55px;font-weight:700;">
+
+        Ace Your Next Interview
+
+    </h1>
+
+    <p style="margin-top:20px;color:#D1D5DB;font-size:20px;">
+
+        Practice with AI, Receive Instant Feedback and Track Your Progress.
+
+    </p>
+
+   <a href="{{ url_for('auth.login') }}" class="btn" style="margin-top:40px;">
+
+    Get Started
+
+</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}AI Interview{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    {% include "components/sidebar.html" %}
+
+    <main class="dashboard-content">
+
+        {% include "components/navbar.html" %}
+
+        <section class="dashboard-body">
+
+            <div class="setup-card">
+
+                <h1>AI Interview</h1>
+
+                <p>Interview Session #{{ session_id }}</p>
+
+                <!-- Progress -->
+                <div class="progress-text">
+    Question {{ question.question_number }} of {{ interview.questions }}
+</div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+
+                <br>
+
+                <!-- Question -->
+                <div class="question-card">
+
+                   <h3>Question {{ question.question_number }}</h3>
+
+                   <p>
+    {% if question %}
+        {{ question.question }}
+    {% else %}
+        No question found.
+    {% endif %}
+</p>
+                </div>
+
+                <br>
+
+                <div class="timer" id="timer">
+    ⏱ 05:00
+</div>
+                <br>
+
+                <form method="POST">
+
+    <!-- Answer -->
+    <textarea
+        name="answer"
+        rows="8"
+        placeholder="Type your answer here..."
+        required></textarea>
+
+    <br><br>
+
+    <div class="interview-buttons">
+
+        <button
+            class="btn"
+            type="submit">
+
+            Submit Answer
+
+        </button>
+
+    </div>
+
+</form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+<script>
+
+let totalSeconds = 300; // 5 minutes
+
+const timer = document.getElementById("timer");
+
+const countdown = setInterval(function(){
+
+    let minutes = Math.floor(totalSeconds / 60);
+    let seconds = totalSeconds % 60;
+
+    if(seconds < 10){
+        seconds = "0" + seconds;
+    }
+
+    timer.innerHTML = "⏱ " + minutes + ":" + seconds;
+
+    totalSeconds--;
+
+    if(totalSeconds < 0){
+
+        clearInterval(countdown);
+
+        alert("Time is up!");
+
+        document.querySelector("form").submit();
+
+    }
+
+},1000);
+
+</script>
+
+{% endblock %}
